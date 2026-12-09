@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IronTrack API</title>
+    <style>
+      body { font-family: system-ui, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; background: #0f172a; color: #e2e8f0; }
+      h1 { color: #38bdf8; margin-bottom: 4px; }
+      .badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: bold; margin-right: 6px; }
+      .get { background: #16a34a; } .post { background: #2563eb; } .put { background: #d97706; } .patch { background: #9333ea; } .del { background: #dc2626; }
+      section { background: #1e293b; padding: 16px 20px; border-radius: 8px; margin-top: 16px; }
+      ul { list-style: none; padding: 0; } li { margin: 8px 0; font-family: monospace; font-size: 0.9rem; }
+    </style>
+  </head>
+  <body>
+    <h1>IronTrack REST API</h1>
+    <p>Backend en Express + Prisma + MySQL con autenticación JWT y control de roles.</p>
+
+    <section>
+      <h2>Auth</h2>
+      <ul>
+        <li><span class="badge post">POST</span>/api/auth/register</li>
+        <li><span class="badge post">POST</span>/api/auth/login</li>
+        <li><span class="badge get">GET</span>/api/auth/profile (JWT)</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Socios &amp; Catálogo</h2>
+      <ul>
+        <li><span class="badge get">GET</span>/api/users?role=MEMBER (TRAINER)</li>
+        <li><span class="badge post">POST</span>/api/users (TRAINER)</li>
+        <li><span class="badge del">DELETE</span>/api/users/:id (TRAINER)</li>
+        <li><span class="badge get">GET</span>/api/exercises (JWT)</li>
+        <li><span class="badge post">POST</span>/api/exercises (TRAINER)</li>
+        <li><span class="badge del">DELETE</span>/api/exercises/:id (TRAINER)</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Rutinas</h2>
+      <ul>
+        <li><span class="badge get">GET</span>/api/routines/user/:userId (JWT)</li>
+        <li><span class="badge post">POST</span>/api/routines (TRAINER)</li>
+        <li><span class="badge post">POST</span>/api/routines/duplicate-day (TRAINER)</li>
+        <li><span class="badge put">PUT</span>/api/routines/:id (TRAINER)</li>
+        <li><span class="badge patch">PATCH</span>/api/routines/:id/progress (MEMBER / TRAINER)</li>
+        <li><span class="badge del">DELETE</span>/api/routines/:id (TRAINER)</li>
+      </ul>
+    </section>
+  </body>
+</html>

@@ -1,6 +1,8 @@
 import express from "express";
 import cors from "cors";
 import morgan from "morgan";
+import path from "path";
+import __dirname from "./dirname.js";
 import { environment } from "./config/environment.js";
 import { authRouter } from "./routes/auth.routes.js";
 import { userRouter } from "./routes/user.routes.js";
@@ -19,6 +21,7 @@ app.use(
 app.use(morgan(environment.ENVIRONMENT));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use(express.static(path.join(__dirname, "../public")));
 
 app.get("/api/health", (req, res) => {
   res.status(200).json({ status: "ok", service: "IronTrack API" });
